@@ -237,6 +237,15 @@ def create_app(context: AppContext | None = None) -> FastAPI:
     async def api_check_session() -> dict[str, Any]:
         return await ctx.trade_client.check_session()
 
+    @app.get("/api/trade/leagues")
+    async def api_leagues() -> dict[str, Any]:
+        """当前区域的赛季列表（用于自动填「当前赛季」）。
+
+        赛季名写错会让所有市集请求返回 400 / 404，
+        而官方并未提供稳定的文档，只能实时拉一次。
+        """
+        return await ctx.trade_client.list_leagues()
+
     @app.get("/api/trade/limits")
     async def api_limits() -> dict[str, Any]:
         return {"limiters": ctx.trade_client.limiter_snapshot()}

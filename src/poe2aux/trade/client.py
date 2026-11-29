@@ -291,26 +291,102 @@ class TradeClient:
         )
 
     # ------------------------------------------------------------------ 诊断
-    async def check_session(self) -> dict[str, Any]:
-        """验证 POESESSID 是否可用。"""
-        if not self.cfg.trade.poesessid.strip():
-            return {"ok": False, "reason": "未填写 POESESSID"}
+    async def list_leagues(self) -> dict[str, Any]:
+        """拉取当前区域的赛季列表。
+
+        赛季名写错会让市集请求直接 400/404，官方没有稳定文档，
+        只能实时拉 ``/api/trade2/data/leagues``。
+        """
         realm = self.realm
+        url = f"{realm.site}/api/trade2/data/leagues"
         try:
             client = await self._client()
             resp = await client.get(
-                prepare_url(self.cfg.network, realm.data_static),
-                headers=build_headers(
-                    self.cfg.network, realm, poesessid=self.cfg.trade.poesessid
-                ),
+                prepare_url(self.cfg.network, url),
+                headers=build_headers(self.cfg.network, realm),
+                timeout=20.0,
             )
-            if resp.status_code == 200:
-                return {"ok": True, "reason": "会话可用", "realm": realm.key}
-            if resp.status_code in {401, 403}:
-                return {"ok": False, "reason": "POESESSID 已失效，请重新复制"}
-            return {"ok": False, "reason": f"HTTP {resp.status_code}"}
+            if resp.status_code != 200:
+                return {"ok": False, "reason": f"HTTP {resp.status_code}", "leagues": []}
+            payload = resp.json()
+            names = [
+                str(item.get("id"))
+                for item in (payload.get("result") or [])
+                if isinstance(item, dict) and item.get("id")
+            ]
+            current = self.cfg.trade.league
+            return {
+                "ok": True,
+                "leagues": names,
+                "current": current,
+                # 当前配置的赛季不在列表里 —— 大概率过期了
+                "stale": bool(names and current not in names),
+            }
+        except httpx.HTTPError as exc:
+            return {"ok": False, "reason": f"网络不可达：{exc}", "leagues": []}
+        except Exception as exc:
+            return {"ok": False, "reason": f"{type(exc).__name__}: {exc}", "leagues": []}
+
+    async def check_session(self) -> dict[str, Any]:
+        """验证 POESESSID 是否可用。
+
+        注意：不能用 ``/api/trade2/data/*`` 这类公开数据接口来判断 ——
+        官方对它们不校验会话，无 Cookie / 乱填 Cookie 都返回 200，
+        验证按钮会永远显示「会话可用」，等于没验证。
+
+        实测唯一会因会话失效而返回 401 的是 **Live Search WebSocket**
+        （``/api/trade2/live/...``）。所以这里：
+        1. 先发一次真实搜索拿到 search_id（顺带确认网络与赛季名有效）
+        2. 再用这个 search_id 连 Live，握手被拒即会话无效
+        """
+        sess = self.cfg.trade.poesessid.strip()
+        if not sess:
+            return {"ok": False, "reason": "未填写 POESESSID"}
+        realm = self.realm
+        league = self.cfg.trade.league
+
+        # ---- 第 1 步：真实搜索，顺便确认赛季名/网络 ----
+        try:
+            result = await self.search(TradeQuery(term="exotic"))
+            if not result.search_id:
+                return {"ok": False, "reason": "搜索未返回 search_id"}
+        except AuthError:
+            return {"ok": False, "reason": "POESESSID 已失效，请重新复制"}
+        except TradeError as exc:
+            if exc.congested:
+                return {"ok": False, "reason": "官方拥堵，稍后重试验证"}
+            return {"ok": False, "reason": f"搜索失败：{exc}"}
         except httpx.HTTPError as exc:
             return {"ok": False, "reason": f"网络不可达：{exc}"}
+
+        # ---- 第 2 步：Live 握手（唯一真正校验会话的端点）----
+        try:
+            from httpx_ws import aconnect_ws  # type: ignore
+
+            url = realm.live_url(league, result.search_id)
+            headers = build_headers(self.cfg.network, realm, poesessid=sess)
+            headers.pop("Accept", None)
+            headers.pop("X-Requested-With", None)
+            async with aconnect_ws(url, headers=headers, timeout=15.0) as ws:
+                await ws.receive_text(timeout=10.0)
+            return {"ok": True, "reason": "会话可用", "realm": realm.key}
+        except Exception as exc:
+            status = getattr(exc, "response", None)
+            code = getattr(status, "status_code", None)
+            if code in {401, 403}:
+                return {"ok": False, "reason": "POESESSID 已失效，请重新复制"}
+            if code == 404:
+                return {
+                    "ok": False,
+                    "reason": f"赛季名无效（{league}），请检查「当前赛季」",
+                }
+            name = type(exc).__name__
+            if name in {"TimeoutException", "TimeoutError", "WSHandshakeError"}:
+                return {
+                    "ok": False,
+                    "reason": f"Live 握手超时（{name}）：网络或代理可能不通",
+                }
+            return {"ok": False, "reason": f"Live 握手失败：{type(exc).__name__}: {exc}"}
 
     def limiter_snapshot(self) -> list[dict[str, Any]]:
         return self.limiters.snapshot()

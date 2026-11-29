@@ -118,7 +118,10 @@ class TradeConfig(BaseModel):
     realm: Realm = "global"
     """global=国际服 / tw=台服 / cn=国服"""
 
-    league: str = "Rise of the Abyssal"
+    league: str = "Forbidden Rites"
+    """当前赛季。官方每个赛季会换名，写错会导致所有市集请求 400/404。
+    界面「设置」里有「检测赛季」按钮，可从官方实时拉取列表。"""
+
     poesessid: str = ""
     """浏览器 F12 里 pathofexile.com 的 POESESSID，仅本地明文存放于 data/config.json。"""
 

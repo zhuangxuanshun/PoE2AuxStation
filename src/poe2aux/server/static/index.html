@@ -466,17 +466,39 @@
           </div>
           <div class="field">
             <label>当前赛季 League</label>
-            <input type="text" id="s-league" placeholder="Rise of the Abyssal">
+            <div class="row">
+              <input type="text" id="s-league" placeholder="Forbidden Rites" style="flex:1">
+              <button class="btn sm ghost" id="s-league-detect">检测</button>
+            </div>
+            <div class="tip" id="s-league-state">赛季名写错会导致市集请求 400/404，点「检测」从官方实时拉取。</div>
           </div>
         </div>
         <div class="field" style="margin-top:10px">
-          <label><b>POESESSID</b> <span class="muted">（浏览器 F12 → Application → Cookies）</span></label>
+          <label><b>POESESSID</b> <span class="muted">（浏览器 F12 → Application → Cookies → pathofexile.com）</span></label>
           <div class="row">
             <input type="password" id="s-sess" placeholder="登录官网后从 Cookie 复制" style="flex:1">
             <button class="btn sm ghost" id="s-sess-show">显示</button>
             <button class="btn sm" id="s-sess-check">验证</button>
           </div>
           <div class="tip" id="s-sess-state">仅保存在本地 data/config.json，不会上传任何服务器。</div>
+          <details style="margin-top:8px">
+            <summary style="cursor:pointer;color:#8fb8ff;font-size:12px">POESESSID 到底在哪？（点击展开图文步骤）</summary>
+            <div class="tip" style="margin-top:8px;line-height:1.9">
+              <b>1</b> 用浏览器打开 <code>https://www.pathofexile.com</code> 并登录账号<br>
+              <b>2</b> 按 <code>F12</code> 打开开发者工具 → 切到 <b>Application（应用）</b> 标签<br>
+              <b>3</b> 左侧展开 <b>Storage → Cookies → https://www.pathofexile.com</b><br>
+              <b>4</b> 在列表里找名为 <code>POESESSID</code> 的那一行，点它，右边 <b>Value</b> 就是票据<br>
+              <b>5</b> 全选复制，粘到上面输入框，点「验证」<br>
+              <br>
+              <b>更快的办法</b>：在官网任意页面按 <code>F12</code> → <b>Console（控制台）</b> → 粘贴执行<br>
+              <code>document.cookie</code> 回车，输出里找 <code>POESESSID=xxx</code>，把 <code>xxx</code> 整段复制过来。<br>
+              <br>
+              <b>台服</b>请改用 <code>https://pathofexile.tw</code> 的 Cookie，<b>国服</b>用 <code>https://poe2.qq.com</code> 的，
+              并在上面的「服务器区域」里对应切换。<br>
+              <br>
+              <span class="muted">票据等同于你的登录态，请勿分享。只存在本机 data/config.json，不会上传任何服务器。</span>
+            </div>
+          </details>
         </div>
       </div>
 

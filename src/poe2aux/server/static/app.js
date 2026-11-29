@@ -883,6 +883,31 @@ $("s-sess-show").addEventListener("click", () => {
   const el = $("s-sess");
   el.type = el.type === "password" ? "text" : "password";
 });
+$("s-league-detect").addEventListener("click", async () => {
+  const btn = $("s-league-detect");
+  const tip = $("s-league-state");
+  btn.disabled = true;
+  tip.textContent = "正在从官方拉取赛季列表…";
+  try {
+    const r = await api("/api/trade/leagues");
+    if (!r.ok) { tip.textContent = `✗ 检测失败：${r.reason}`; return; }
+    if (!r.leagues || !r.leagues.length) { tip.textContent = "官方未返回任何赛季"; return; }
+    const cur = $("s-league").value.trim();
+    if (!cur || r.stale) {
+      // 当前填写的不在官方列表里 —— 多半是过期赛季，自动改成第一个正式联赛
+      const pick = r.leagues.find((l) => !l.startsWith("HC ")) || r.leagues[0];
+      $("s-league").value = pick;
+      tip.textContent = `✓ 已自动切换到当前赛季「${pick}」（原填写的「${cur || "空"}」官方列表里没有）`;
+    } else {
+      tip.textContent = `✓ 当前赛季「${cur}」有效。官方可选：${r.leagues.join(" / ")}`;
+    }
+  } catch (err) {
+    tip.textContent = `✗ 检测失败：${err.message}`;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 $("s-sess-check").addEventListener("click", async () => {
   const val = $("s-sess").value.trim();
   try {
