@@ -18,6 +18,9 @@ data/
 assets/icon.ico
 assets/icon.png
 
+# ---- 发布产物（体积大，走 Actions 产物分发）----
+release/
+
 # ---- 系统 ----
 .DS_Store
 Thumbs.db
