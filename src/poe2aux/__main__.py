@@ -13,6 +13,8 @@ from __future__ import annotations
 import argparse
 import sys
 
+from .core.stdio import force_utf8_stdio
+
 
 def _force_utf8_stdio() -> None:
     """把 stdout/stderr 切到 UTF-8。
@@ -24,13 +26,7 @@ def _force_utf8_stdio() -> None:
     编码未知的管道，更容易炸。这里统一强制 UTF-8 + errors=replace，
     保证任何平台都不会因为打印中文而崩。
     """
-    for stream in (sys.stdout, sys.stderr):
-        if stream is None:
-            continue
-        try:
-            stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
-        except Exception:
-            pass
+    force_utf8_stdio()
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -40,6 +36,11 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--server", action="store_true", help="仅启动后端（不开桌面窗口）")
     parser.add_argument("--check", action="store_true", help="运行自检后退出")
+    parser.add_argument(
+        "--smoke",
+        action="store_true",
+        help="冒烟测试：真实启动后端并请求几个接口，确认冻结后能跑（打包流水线用）",
+    )
     parser.add_argument("--host", default="", help="监听地址（默认 127.0.0.1）")
     parser.add_argument("--port", type=int, default=0, help="监听端口（默认 8731）")
     parser.add_argument("--open", action="store_true", help="--server 模式下自动打开浏览器")
@@ -77,6 +78,9 @@ def main(argv: list[str] | None = None) -> int:
 
         return run_selfcheck()
 
+    if args.smoke:
+        return _run_smoke()
+
     if args.server:
         return _run_server(open_browser=args.open)
 
@@ -113,9 +117,73 @@ def _run_server(*, open_browser: bool = False) -> int:
             port=port,
             log_level=cfg.log_level.lower(),
             access_log=False,
+            use_colors=False,
         )
     except KeyboardInterrupt:
         pass
+    return 0
+
+
+def _run_smoke() -> int:
+    """冒烟测试：真正把后端跑起来并打几个接口。
+
+    自检（``--check``）只做静态检查，不会启动 uvicorn，
+    所以「双击 exe 直接崩」这类问题自检是查不出来的 ——
+    2026-11-29 那版窗口模式 exe 就是自检全绿、用户双击即崩。
+
+    这个命令专门覆盖那条路径：起服务 → 打 /api/status → 打首页 HTML
+    → 关服务。任何一步失败都返回非 0，让 CI 直接失败。
+    """
+    import time
+
+    import httpx
+
+    from .core.config import get_config
+    from .desktop.shell import find_free_port
+    from .server.app import create_app
+    from .server.context import get_context
+
+    cfg = get_config()
+    host = "127.0.0.1"
+    port = find_free_port(host, cfg.desktop.port + 60)
+    base = f"http://{host}:{port}"
+
+    # 复用桌面外壳的 ServerThread：它已经处理了「等端口真正可连」
+    from .desktop.shell import ServerThread
+
+    server = ServerThread(get_context(), host, port)
+    if not server.start(timeout=30.0):
+        print("[FAIL] 后端启动失败", file=sys.stderr)
+        return 1
+
+    failures = 0
+    try:
+        with httpx.Client(timeout=15.0) as client:
+            checks = [
+                # (名称, URL, 响应里必须出现的关键字)
+                ("GET /api/status", f"{base}/api/status", "monitor"),
+                ("GET /api/meta", f"{base}/api/meta", "realms"),
+                ("GET /api/config", f"{base}/api/config", "trade"),
+                ("GET / (首页 HTML)", f"{base}/", "PoE2"),
+            ]
+            for name, url, expect in checks:
+                try:
+                    resp = client.get(url)
+                    ok = resp.status_code == 200 and expect in resp.text
+                    mark = "[ OK ]" if ok else "[FAIL]"
+                    print(f"  {mark} {name} — HTTP {resp.status_code}")
+                    if not ok:
+                        failures += 1
+                except Exception as exc:
+                    print(f"  [FAIL] {name} — {type(exc).__name__}: {exc}")
+                    failures += 1
+    finally:
+        server.stop()
+
+    if failures:
+        print(f"[FAIL] 冒烟测试 {failures} 项未通过", file=sys.stderr)
+        return 1
+    print("[ OK ] 冒烟测试全部通过")
     return 0
 
 

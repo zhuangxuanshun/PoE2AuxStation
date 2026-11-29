@@ -93,7 +93,12 @@ def main() -> int:
             "       仍要继续吗？（生成的产物无法在本机运行）"
         )
         if not args.force:
-            if not sys.stdin.isatty() or input("继续? [y/N] ").strip().lower() not in {"y", "yes"}:
+            # stdin 可能为 None（CI / 重定向场景），isatty 会抛 AttributeError
+            try:
+                interactive = sys.stdin is not None and sys.stdin.isatty()
+            except Exception:
+                interactive = False
+            if not interactive or input("继续? [y/N] ").strip().lower() not in {"y", "yes"}:
                 return 1
         else:
             print("       --force 已指定，继续。")

@@ -64,6 +64,11 @@ def setup_logging(level: int | str = logging.INFO) -> None:
         except Exception:
             pass
         root.addHandler(console)
+    else:
+        # 窗口模式 exe 没有标准流 —— 跳过控制台 handler，
+        # 只写文件日志。否则 StreamHandler(None) 会在第一次记录时抛
+        # ValueError: I/O operation on closed file。
+        pass
 
     try:
         fileh = RotatingFileHandler(

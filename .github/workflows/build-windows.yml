@@ -61,6 +61,23 @@ jobs:
           }
           if ($code -ne 0) { exit $code }
 
+      - name: Smoke test (frozen app, real server)
+        shell: pwsh
+        # 自检只做静态检查，不会启动 uvicorn。
+        # 2026-11-29 那版窗口模式 exe 自检全绿、用户双击就崩
+        # （uvicorn 的 ColourizedFormatter 调 sys.stdout.isatty()，
+        #  而 console=False 打包时 sys.stdout 是 None）。
+        # 这个冒烟测试专门覆盖那条路径：真起服务 + 打接口。
+        run: |
+          $ErrorActionPreference = "Continue"
+          & "dist\PoE2AuxStation\PoE2AuxStation.exe" --smoke
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            Write-Host "[FAIL] 冒烟测试未通过（exit=$code）"
+            exit $code
+          }
+          Write-Host "[ OK ] 冒烟测试通过"
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

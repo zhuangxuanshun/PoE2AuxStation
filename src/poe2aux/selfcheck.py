@@ -18,7 +18,11 @@ RESET = "\033[0m"
 
 
 def _supports_color() -> bool:
-    return sys.stdout.isatty() and not sys.platform.startswith("win")
+    # 注意：打包成无控制台 exe 后 sys.stdout 是 None，
+    # 直接 sys.stdout.isatty() 会抛 AttributeError。
+    from .core.stdio import isatty
+
+    return isatty(sys.stdout) and not sys.platform.startswith("win")
 
 
 def _safe_print(text: str = "") -> None:
@@ -26,7 +30,11 @@ def _safe_print(text: str = "") -> None:
 
     Windows 控制台（尤其打包成 console=False 后接到管道时）可能用
     cp1252/GBK，直接 print 中文会抛 UnicodeEncodeError。
+    窗口模式 exe 里 sys.stdout 可能直接是 None。
     """
+    from .core.stdio import ensure_stdio
+
+    ensure_stdio()
     try:
         print(text)
     except UnicodeEncodeError:
@@ -405,6 +413,57 @@ def run_selfcheck() -> int:
         c.report("内存统计", mem is not None, f"当前 {mem:.0f} MB" if mem else "不可用")
     except Exception as exc:
         c.report("服务/外壳模块", False, f"{type(exc).__name__}: {exc}")
+
+    c.section("无控制台模式兼容（windowed exe）")
+    # 打包成 console=False 的 exe 时 sys.stdout/stderr 是 None，
+    # uvicorn 的 ColourizedFormatter 会 sys.stdout.isatty() 崩掉。
+    # 这条路径自检不覆盖的话，打包流水线全绿、发到用户手上才炸 ——
+    # 2026-11-29 就这么漏出去过一版。
+    try:
+        from .core.stdio import force_utf8_stdio
+
+        saved_out, saved_err = sys.stdout, sys.stderr
+        results: list[tuple[bool | None, str, str]] = []
+        try:
+            # 关键：此时 stdout/stderr 真的为 None，模拟 windowed exe
+            sys.stdout = None
+            sys.stderr = None
+            force_utf8_stdio()
+            results.append(
+                (
+                    sys.stdout is not None and sys.stderr is not None,
+                    "标准流兜底",
+                    "stdout/stderr 为 None 时自动替换为 devnull 流",
+                )
+            )
+            results.append(
+                (
+                    sys.stdout.isatty() is False,
+                    "devnull 流 isatty",
+                    "无控制台时恒为 False（不产生 ANSI 颜色码）",
+                )
+            )
+
+            # 崩溃点就在这里：uvicorn 建 Config 时会 sys.stdout.isatty()
+            import uvicorn
+
+            from .desktop.shell import find_free_port
+
+            uvicorn.Config(
+                app,
+                host="127.0.0.1",
+                port=find_free_port("127.0.0.1", cfg.desktop.port + 30),
+                log_level="warning",
+                access_log=False,
+            )
+            results.append((True, "uvicorn 无控制台启动", "不依赖 sys.stdout 存在"))
+        finally:
+            sys.stdout, sys.stderr = saved_out, saved_err
+
+        for ok, name, detail in results:
+            c.report(name, ok, detail)
+    except Exception as exc:
+        c.report("无控制台模式兼容", False, f"{type(exc).__name__}: {exc}")
 
     return _finish(c)
 

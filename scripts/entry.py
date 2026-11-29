@@ -23,6 +23,14 @@ def _freeze_support() -> None:
 
 def main() -> int:
     _freeze_support()
+
+    # 必须在任何第三方库被导入之前兜住标准流。
+    # console=False 打包时 sys.stdout/stderr 是 None，
+    # uvicorn 的 ColourizedFormatter 会直接 sys.stdout.isatty() 崩掉。
+    from poe2aux.core.stdio import force_utf8_stdio
+
+    force_utf8_stdio()
+
     from poe2aux.__main__ import main as _main
 
     return _main()

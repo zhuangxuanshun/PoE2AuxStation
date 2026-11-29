@@ -54,6 +54,13 @@ class ServerThread:
     def start(self, timeout: float = 25.0) -> bool:
         import uvicorn
 
+        # 窗口模式 exe 没有标准流，uvicorn 的 ColourizedFormatter 会直接
+        # sys.stdout.isatty() 抛 AttributeError。显式关掉彩色输出，
+        # 不依赖 sys.stdout 是否存在。
+        from ..core.stdio import force_utf8_stdio
+
+        force_utf8_stdio()
+
         app = create_app(self.ctx)
         config = uvicorn.Config(
             app,
@@ -62,6 +69,7 @@ class ServerThread:
             log_level="warning",
             access_log=False,
             loop="asyncio",
+            use_colors=False,
         )
         self._server = uvicorn.Server(config)
 
