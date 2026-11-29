@@ -1,0 +1,401 @@
+{
+ "result": [
+  {
+   "id": "explicit",
+   "label": "Explicit",
+   "label_zh": "明確",
+   "entries": [
+    {
+     "id": "explicit.stat_3299347043",
+     "text": "+# to maximum Life",
+     "text_en": "+# to maximum Life",
+     "text_tw": "+# 最大生命",
+     "text_cn": "+# 最大生命",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_1050105434",
+     "text": "+# to maximum Mana",
+     "text_en": "+# to maximum Mana",
+     "text_tw": "+# 最大魔力",
+     "text_cn": "+# 最大魔力",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3489782002",
+     "text": "+# to maximum Energy Shield",
+     "text_en": "+# to maximum Energy Shield",
+     "text_tw": "+# 最大能量護盾",
+     "text_cn": "+# 最大能量护盾",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_4015621042",
+     "text": "#% increased Energy Shield",
+     "text_en": "#% increased Energy Shield",
+     "text_tw": "#% 增加能量護盾",
+     "text_cn": "#% 增加能量护盾",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_2250533757",
+     "text": "#% increased Movement Speed",
+     "text_en": "#% increased Movement Speed",
+     "text_tw": "#% 增加移動速度",
+     "text_cn": "#% 增加移动速度",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_681332047",
+     "text": "#% increased Attack Speed",
+     "text_en": "#% increased Attack Speed",
+     "text_tw": "#% 增加攻擊速度",
+     "text_cn": "#% 增加攻击速度",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_2891184298",
+     "text": "#% increased Cast Speed",
+     "text_en": "#% increased Cast Speed",
+     "text_tw": "#% 增加施放速度",
+     "text_cn": "#% 增加施法速度",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3372524247",
+     "text": "+#% to Fire Resistance",
+     "text_en": "+#% to Fire Resistance",
+     "text_tw": "+#% 火焰抗性",
+     "text_cn": "+#% 火焰抗性",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_4220027924",
+     "text": "+#% to Cold Resistance",
+     "text_en": "+#% to Cold Resistance",
+     "text_tw": "+#% 冰冷抗性",
+     "text_cn": "+#% 冰冷抗性",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_1671376347",
+     "text": "+#% to Lightning Resistance",
+     "text_en": "+#% to Lightning Resistance",
+     "text_tw": "+#% 閃電抗性",
+     "text_cn": "+#% 闪电抗性",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_2923486259",
+     "text": "+#% to Chaos Resistance",
+     "text_en": "+#% to Chaos Resistance",
+     "text_tw": "+#% 混沌抗性",
+     "text_cn": "+#% 混沌抗性",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_2901986750",
+     "text": "+#% to all Elemental Resistances",
+     "text_en": "+#% to all Elemental Resistances",
+     "text_tw": "+#% 所有元素抗性",
+     "text_cn": "+#% 所有元素抗性",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3261801346",
+     "text": "+# to Dexterity",
+     "text_en": "+# to Dexterity",
+     "text_tw": "+# 敏捷",
+     "text_cn": "+# 敏捷",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_4080418644",
+     "text": "+# to Strength",
+     "text_en": "+# to Strength",
+     "text_tw": "+# 力量",
+     "text_cn": "+# 力量",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_328541901",
+     "text": "+# to Intelligence",
+     "text_en": "+# to Intelligence",
+     "text_tw": "+# 智慧",
+     "text_cn": "+# 智能",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_1379411836",
+     "text": "+# to all Attributes",
+     "text_en": "+# to all Attributes",
+     "text_tw": "+# 所有屬性",
+     "text_cn": "+# 所有属性",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3917489142",
+     "text": "#% increased Rarity of Items found",
+     "text_en": "#% increased Rarity of Items found",
+     "text_tw": "#% 增加物品稀有度",
+     "text_cn": "#% 增加物品稀有度",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_587431675",
+     "text": "#% increased Critical Hit Chance",
+     "text_en": "#% increased Critical Hit Chance",
+     "text_tw": "#% 增加暴擊率",
+     "text_cn": "#% 增加暴击率",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_2375316951",
+     "text": "#% increased Critical Damage Bonus",
+     "text_en": "#% increased Critical Damage Bonus",
+     "text_tw": "#% 增加暴擊傷害加成",
+     "text_cn": "#% 增加暴击伤害加成",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_1509134228",
+     "text": "#% increased Physical Damage",
+     "text_en": "#% increased Physical Damage",
+     "text_tw": "#% 增加物理傷害",
+     "text_cn": "#% 增加物理伤害",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_2974417149",
+     "text": "#% increased Spell Damage",
+     "text_en": "#% increased Spell Damage",
+     "text_tw": "#% 增加法術傷害",
+     "text_cn": "#% 增加法术伤害",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3017642943",
+     "text": "#% increased Elemental Damage",
+     "text_en": "#% increased Elemental Damage",
+     "text_tw": "#% 增加元素傷害",
+     "text_cn": "#% 增加元素伤害",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3freeze_spirit",
+     "text": "+# to Spirit",
+     "text_en": "+# to Spirit",
+     "text_tw": "+# 精魂",
+     "text_cn": "+# 精魂",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_1050105123",
+     "text": "#% increased Armour",
+     "text_en": "#% increased Armour",
+     "text_tw": "#% 增加護甲",
+     "text_cn": "#% 增加护甲",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_2106365538",
+     "text": "#% increased Evasion Rating",
+     "text_en": "#% increased Evasion Rating",
+     "text_tw": "#% 增加閃避值",
+     "text_cn": "#% 增加闪避值",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_124859000",
+     "text": "#% increased Attack and Cast Speed",
+     "text_en": "#% increased Attack and Cast Speed",
+     "text_tw": "#% 增加攻擊及施放速度",
+     "text_cn": "#% 增加攻击及施法速度",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_210067635",
+     "text": "#% increased Area of Effect",
+     "text_en": "#% increased Area of Effect",
+     "text_tw": "#% 增加範圍效果",
+     "text_cn": "#% 增加范围效果",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3885405204",
+     "text": "+# to Level of all Skill Gems",
+     "text_en": "+# to Level of all Skill Gems",
+     "text_tw": "+# 所有技能寶石等級",
+     "text_cn": "+# 所有技能宝石等级",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_2250533742",
+     "text": "Adds # to # Physical Damage",
+     "text_en": "Adds # to # Physical Damage",
+     "text_tw": "增加 # 至 # 物理傷害",
+     "text_cn": "增加 # 至 # 物理伤害",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_1573130764",
+     "text": "Adds # to # Fire Damage",
+     "text_en": "Adds # to # Fire Damage",
+     "text_tw": "增加 # 至 # 火焰傷害",
+     "text_cn": "增加 # 至 # 火焰伤害",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_4067062424",
+     "text": "Adds # to # Cold Damage",
+     "text_en": "Adds # to # Cold Damage",
+     "text_tw": "增加 # 至 # 冰冷傷害",
+     "text_cn": "增加 # 至 # 冰冷伤害",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_1754445556",
+     "text": "Adds # to # Lightning Damage",
+     "text_en": "Adds # to # Lightning Damage",
+     "text_tw": "增加 # 至 # 閃電傷害",
+     "text_cn": "增加 # 至 # 闪电伤害",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3962278098",
+     "text": "Life Leech from Hits",
+     "text_en": "Life Leech from Hits",
+     "text_tw": "攻擊命中時偷取生命",
+     "text_cn": "攻击命中时偷取生命",
+     "type": "explicit"
+    },
+    {
+     "id": "explicit.stat_3321629045",
+     "text": "#% of Damage taken bypasses Energy Shield",
+     "text_en": "#% of Damage taken bypasses Energy Shield",
+     "text_tw": "#% 承受傷害繞過能量護盾",
+     "text_cn": "#% 承受伤害绕过能量护盾",
+     "type": "explicit"
+    }
+   ]
+  },
+  {
+   "id": "implicit",
+   "label": "Implicit",
+   "label_zh": "固定",
+   "entries": [
+    {
+     "id": "implicit.stat_3372524247",
+     "text": "+#% to Fire Resistance",
+     "text_en": "+#% to Fire Resistance",
+     "text_tw": "+#% 火焰抗性",
+     "text_cn": "+#% 火焰抗性",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_3299347043",
+     "text": "+# to maximum Life",
+     "text_en": "+# to maximum Life",
+     "text_tw": "+# 最大生命",
+     "text_cn": "+# 最大生命",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_2250533757",
+     "text": "#% increased Movement Speed",
+     "text_en": "#% increased Movement Speed",
+     "text_tw": "#% 增加移動速度",
+     "text_cn": "#% 增加移动速度",
+     "type": "implicit"
+    },
+    {
+     "id": "implicit.stat_1379411836",
+     "text": "+# to all Attributes",
+     "text_en": "+# to all Attributes",
+     "text_tw": "+# 所有屬性",
+     "text_cn": "+# 所有属性",
+     "type": "implicit"
+    }
+   ]
+  },
+  {
+   "id": "pseudo",
+   "label": "Pseudo",
+   "label_zh": "虛擬",
+   "entries": [
+    {
+     "id": "pseudo.pseudo_total_life",
+     "text": "+# total maximum Life",
+     "text_en": "+# total maximum Life",
+     "text_tw": "+# 總計最大生命",
+     "text_cn": "+# 总计最大生命",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_energy_shield",
+     "text": "+# total maximum Energy Shield",
+     "text_en": "+# total maximum Energy Shield",
+     "text_tw": "+# 總計最大能量護盾",
+     "text_cn": "+# 总计最大能量护盾",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_elemental_resistance",
+     "text": "+#% total Elemental Resistance",
+     "text_en": "+#% total Elemental Resistance",
+     "text_tw": "+#% 總計元素抗性",
+     "text_cn": "+#% 总计元素抗性",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_resistance",
+     "text": "+#% total Resistance",
+     "text_en": "+#% total Resistance",
+     "text_tw": "+#% 總計抗性",
+     "text_cn": "+#% 总计抗性",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_attributes",
+     "text": "+# total to all Attributes",
+     "text_en": "+# total to all Attributes",
+     "text_tw": "+# 總計所有屬性",
+     "text_cn": "+# 总计所有属性",
+     "type": "pseudo"
+    },
+    {
+     "id": "pseudo.pseudo_total_spirit",
+     "text": "+# total Spirit",
+     "text_en": "+# total Spirit",
+     "text_tw": "+# 總計精魂",
+     "text_cn": "+# 总计精魂",
+     "type": "pseudo"
+    }
+   ]
+  },
+  {
+   "id": "rune",
+   "label": "Rune",
+   "label_zh": "符文",
+   "entries": [
+    {
+     "id": "rune.stat_3372524247",
+     "text": "+#% to Fire Resistance (Rune)",
+     "text_en": "+#% to Fire Resistance (Rune)",
+     "text_tw": "+#% 火焰抗性（符文）",
+     "text_cn": "+#% 火焰抗性（符文）",
+     "type": "rune"
+    },
+    {
+     "id": "rune.stat_3299347043",
+     "text": "+# to maximum Life (Rune)",
+     "text_en": "+# to maximum Life (Rune)",
+     "text_tw": "+# 最大生命（符文）",
+     "text_cn": "+# 最大生命（符文）",
+     "type": "rune"
+    }
+   ]
+  }
+ ],
+ "_seed": true
+}

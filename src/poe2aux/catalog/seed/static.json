@@ -1,0 +1,140 @@
+{
+ "result": [
+  {
+   "id": "Currency",
+   "label": "Currency",
+   "label_zh": "通貨",
+   "entries": [
+    {
+     "id": "divine-orb",
+     "text": "Divine Orb",
+     "name_en": "Divine Orb",
+     "name_tw": "神聖寶珠",
+     "name_cn": "神圣石",
+     "image": ""
+    },
+    {
+     "id": "chaos-orb",
+     "text": "Chaos Orb",
+     "name_en": "Chaos Orb",
+     "name_tw": "混沌寶珠",
+     "name_cn": "混乱石",
+     "image": ""
+    },
+    {
+     "id": "exalted-orb",
+     "text": "Exalted Orb",
+     "name_en": "Exalted Orb",
+     "name_tw": "崇高寶珠",
+     "name_cn": "崇高石",
+     "image": ""
+    },
+    {
+     "id": "mirror-of-kalandra",
+     "text": "Mirror of Kalandra",
+     "name_en": "Mirror of Kalandra",
+     "name_tw": "卡蘭德的鏡子",
+     "name_cn": "卡兰德的镜子",
+     "image": ""
+    },
+    {
+     "id": "orb-of-annulment",
+     "text": "Orb of Annulment",
+     "name_en": "Orb of Annulment",
+     "name_tw": "消除寶珠",
+     "name_cn": "消除石",
+     "image": ""
+    },
+    {
+     "id": "vaal-orb",
+     "text": "Vaal Orb",
+     "name_en": "Vaal Orb",
+     "name_tw": "瓦爾寶珠",
+     "name_cn": "瓦尔宝珠",
+     "image": ""
+    },
+    {
+     "id": "orb-of-alchemy",
+     "text": "Orb of Alchemy",
+     "name_en": "Orb of Alchemy",
+     "name_tw": "鍊金寶珠",
+     "name_cn": "点金石",
+     "image": ""
+    },
+    {
+     "id": "orb-of-transmutation",
+     "text": "Orb of Transmutation",
+     "name_en": "Orb of Transmutation",
+     "name_tw": "蛻變寶珠",
+     "name_cn": "蜕变石",
+     "image": ""
+    },
+    {
+     "id": "orb-of-augmentation",
+     "text": "Orb of Augmentation",
+     "name_en": "Orb of Augmentation",
+     "name_tw": "增幅寶珠",
+     "name_cn": "增幅石",
+     "image": ""
+    },
+    {
+     "id": "regal-orb",
+     "text": "Regal Orb",
+     "name_en": "Regal Orb",
+     "name_tw": "富豪寶珠",
+     "name_cn": "富豪石",
+     "image": ""
+    },
+    {
+     "id": "chance-shard",
+     "text": "Chance Shard",
+     "name_en": "Chance Shard",
+     "name_tw": "機會碎片",
+     "name_cn": "机会碎片",
+     "image": ""
+    },
+    {
+     "id": "gold",
+     "text": "Gold",
+     "name_en": "Gold",
+     "name_tw": "金幣",
+     "name_cn": "金币",
+     "image": ""
+    },
+    {
+     "id": "artificers-orb",
+     "text": "Artificer's Orb",
+     "name_en": "Artificer's Orb",
+     "name_tw": "工匠寶珠",
+     "name_cn": "工匠石",
+     "image": ""
+    },
+    {
+     "id": "greater-jewellers-orb",
+     "text": "Greater Jeweller's Orb",
+     "name_en": "Greater Jeweller's Orb",
+     "name_tw": "高級珠寶匠寶珠",
+     "name_cn": "高级珠宝匠石",
+     "image": ""
+    },
+    {
+     "id": "perfect-jewellers-orb",
+     "text": "Perfect Jeweller's Orb",
+     "name_en": "Perfect Jeweller's Orb",
+     "name_tw": "完美珠寶匠寶珠",
+     "name_cn": "完美珠宝匠石",
+     "image": ""
+    },
+    {
+     "id": "exotic-coinage",
+     "text": "Exotic Coinage",
+     "name_en": "Exotic Coinage",
+     "name_tw": "異國錢幣",
+     "name_cn": "异国钱币",
+     "image": ""
+    }
+   ]
+  }
+ ],
+ "_seed": true
+}

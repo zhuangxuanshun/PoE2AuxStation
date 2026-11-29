@@ -1,0 +1,23 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 打包产物 ----
+build/
+dist/
+*.manifest
+
+# ---- 运行时数据（绿色版可写目录，不入库）----
+data/
+!data/.gitkeep
+
+# ---- 图标生成物（由 scripts/make_icon.py 生成）----
+assets/icon.ico
+assets/icon.png
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db

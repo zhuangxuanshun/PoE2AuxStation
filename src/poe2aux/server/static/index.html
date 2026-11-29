@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoE2 国际服全能辅助台</title>
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="brand">
+    <div class="brand-mark">P2</div>
+    <div class="brand-text">辅助台<small>PoE2 Aux Station</small></div>
+  </div>
+
+  <div class="topbar">
+    <span class="badge" id="tb-realm"><span class="dot" id="tb-realm-dot"></span><span id="tb-realm-text">—</span></span>
+    <span class="badge" id="tb-live"><span class="dot" id="tb-live-dot"></span><span id="tb-live-text">监控未启动</span></span>
+    <span class="badge" id="tb-net"><span class="dot" id="tb-net-dot"></span><span id="tb-net-text">网络—</span></span>
+    <span class="badge" id="tb-catalog"><span class="dot" id="tb-catalog-dot"></span><span id="tb-catalog-text">词库—</span></span>
+    <div class="spacer"></div>
+    <span class="badge gold" id="tb-pending">待阅 0</span>
+    <button class="btn sm" id="tb-ack-all">全部已阅</button>
+    <button class="btn sm ghost" id="tb-refresh">刷新</button>
+  </div>
+
+  <nav>
+    <div class="nav-group">核心功能</div>
+    <button data-page="dashboard" class="active"><span class="ico">◈</span>总览</button>
+    <button data-page="monitor"><span class="ico">◎</span>市集物价监控</button>
+    <button data-page="gold"><span class="ico">◆</span>金币倒货计算</button>
+    <button data-page="hotkey"><span class="ico">⌨</span>热键秒查编年史</button>
+    <div class="nav-group">辅助</div>
+    <button data-page="catalog"><span class="ico">⌕</span>三语词库搜索</button>
+    <button data-page="overlay"><span class="ico">▣</span>悬浮条与提示音</button>
+    <button data-page="network"><span class="ico">⇄</span>网络与代理</button>
+    <button data-page="settings"><span class="ico">⚙</span>设置</button>
+  </nav>
+
+  <main>
+
+    <!-- ============================================ 总览 -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-head">
+        <h2>总览 <span>Dashboard</span></h2>
+        <p>六大模块的运行状态一屏掌握。首次使用请先到「设置」填入浏览器 POESESSID，再到「市集物价监控」建立规则。</p>
+      </div>
+
+      <div class="grid c4" id="dash-stats"></div>
+
+      <div class="grid c2">
+        <div class="card">
+          <h3>最新命中 <span class="hint">按最低价优先</span></h3>
+          <div id="dash-hits"><div class="empty"><span class="big">◎</span>暂无命中</div></div>
+        </div>
+        <div class="card">
+          <h3>实时事件</h3>
+          <div class="log" id="dash-log"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>限流配额（与浏览器共存）<span class="hint">为手刷网页预留配额，检测到并发占用自动礼让</span></h3>
+        <div id="dash-limits"><div class="empty">尚无请求记录</div></div>
+      </div>
+    </section>
+
+    <!-- ============================================ 市集监控 -->
+    <section class="page" id="page-monitor">
+      <div class="page-head">
+        <h2>官方市集实时物价监控 <span>核心一</span></h2>
+        <p>Live Search WebSocket 毫秒级推送；遇官方 502/503/504 拥堵自动降级快照轮询，恢复后无缝重连。高价档位（≥8 神圣或镜子）自动走服务端精准筛选，不会被便宜单淹没。</p>
+      </div>
+
+      <div class="card">
+        <h3>新建 / 编辑监控规则</h3>
+        <div class="grid c3">
+          <div class="field">
+            <label>规则名称</label>
+            <input type="text" id="r-name" placeholder="例：法师之血 15~60 神圣">
+          </div>
+          <div class="field">
+            <label>独特物品名 <span class="muted">（可空）</span></label>
+            <input type="text" id="r-itemname" placeholder="Mageblood / 法师之血">
+          </div>
+          <div class="field">
+            <label>底子名 <span class="muted">（官方英文）</span></label>
+            <input type="text" id="r-type" placeholder="Heavy Belt">
+          </div>
+        </div>
+
+        <div class="grid c4" style="margin-top:10px">
+          <div class="field">
+            <label><b>最低价 min_price</b></label>
+            <input type="number" id="r-pmin" step="0.1" placeholder="15">
+          </div>
+          <div class="field">
+            <label><b>最高价 max_price</b></label>
+            <input type="number" id="r-pmax" step="0.1" placeholder="60">
+          </div>
+          <div class="field">
+            <label>计价通货</label>
+            <select id="r-currency">
+              <option value="divine">神圣石 Divine</option>
+              <option value="exalted">崇高石 Exalted</option>
+              <option value="chaos">混乱石 Chaos</option>
+              <option value="mirror">镜像石 Mirror</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>物品等级下限</label>
+            <input type="number" id="r-ilvl" placeholder="82">
+          </div>
+        </div>
+        <div class="note" id="r-price-hint">目标价进入高神圣 / 镜子档位时，会直接走精准筛选。</div>
+
+        <div class="field" style="margin-top:4px">
+          <label>官方状态项过滤</label>
+          <div class="row" id="r-status"></div>
+        </div>
+
+        <div class="field" style="margin-top:10px">
+          <label>词缀筛选 <span class="muted">（输入中英黑话均可，如「移速」「mb」「+85 最大生命」）</span></label>
+          <div class="row">
+            <input type="text" id="r-stat-q" placeholder="搜索词缀…" style="flex:1">
+            <input type="number" id="r-stat-min" placeholder="下限" style="width:90px">
+            <button class="btn sm" id="r-stat-search">搜索</button>
+          </div>
+          <div id="r-stat-results" class="row" style="margin-top:6px"></div>
+          <div id="r-stat-chosen" class="row" style="margin-top:6px"></div>
+        </div>
+
+        <div class="row end" style="margin-top:12px">
+          <span class="muted small" id="r-editing"></span>
+          <button class="btn ghost" id="r-reset">清空</button>
+          <button class="btn" id="r-test">试搜一次</button>
+          <button class="btn primary" id="r-save">保存并启动</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>监控规则 <span class="hint" id="rules-count"></span></h3>
+        <div id="rules-list"><div class="empty"><span class="big">◎</span>还没有规则</div></div>
+      </div>
+
+      <div class="card">
+        <h3>命中列表 <span class="hint">点「已阅」后不再重复提醒；超时未看会按设置复提醒</span></h3>
+        <div id="hits-list"><div class="empty"><span class="big">◎</span>暂无命中</div></div>
+      </div>
+
+      <div class="card">
+        <h3>试搜结果</h3>
+        <div id="test-result"><div class="empty">点击上方「试搜一次」查看该规则当前能搜到什么</div></div>
+      </div>
+    </section>
+
+    <!-- ============================================ 金币倒货 -->
+    <section class="page" id="page-gold">
+      <div class="page-head">
+        <h2>藏身处 NPC 金币倒货计算器 <span>核心二</span></h2>
+        <p>聚合 poe2scout 盘口与通货实时汇率，计算 2 步直倒 / 3 步闭环套利路线，按<b class="gold-t">每万金币收益</b>与 ROI 排序。</p>
+      </div>
+
+      <div class="card">
+        <div class="grid c4">
+          <div class="field">
+            <label><b>金币预算</b></label>
+            <input type="number" id="g-budget" step="10000">
+          </div>
+          <div class="field">
+            <label><b>NPC 手续费 / 点差 (%)</b></label>
+            <input type="number" id="g-fee" step="0.5">
+            <div class="tip">按自己服务器实际盘口调整</div>
+          </div>
+          <div class="field">
+            <label>最大步数</label>
+            <select id="g-hops">
+              <option value="2">仅 2 步直倒</option>
+              <option value="3">含 3 步闭环</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>最低 ROI (%)</label>
+            <input type="number" id="g-minroi" step="0.5">
+          </div>
+        </div>
+        <div class="grid c3" style="margin-top:10px">
+          <div class="field">
+            <label>排序方式</label>
+            <select id="g-sort">
+              <option value="gold_efficiency">每万金币收益（推荐）</option>
+              <option value="roi">ROI</option>
+              <option value="profit">绝对收益</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>最低流动性（盘口挂单数）</label>
+            <input type="number" id="g-liq">
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button class="btn gold" id="g-calc">重新计算</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid c4" id="g-stats"></div>
+
+      <div class="card">
+        <h3>套利路线 <span class="hint" id="g-count"></span></h3>
+        <div id="g-routes"><div class="empty"><span class="big">◆</span>点击「重新计算」开始</div></div>
+      </div>
+
+      <div class="grid c2">
+        <div class="card">
+          <h3>通货实时汇率 <span class="hint" id="g-rate-age"></span></h3>
+          <div class="table-wrap" id="g-rates"><div class="empty">尚未加载</div></div>
+        </div>
+        <div class="card">
+          <h3>NPC 金币单价 <span class="hint">可按自己服的盘口覆盖</span></h3>
+          <div class="table-wrap" id="g-npc"><div class="empty">尚未加载</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ 热键 -->
+    <section class="page" id="page-hotkey">
+      <div class="page-head">
+        <h2>游戏内悬停热键秒查编年史 <span>核心三</span></h2>
+        <p>纯合规零注入：Win32 <code>RegisterHotKey</code> 注册全局热键，<code>SendInput</code> 模拟 Ctrl+C 读取游戏剪贴板并自动还原原内容。本地内存索引解析，不读游戏进程内存。</p>
+      </div>
+
+      <div class="note">兼容 1.0 未汉化英文、繁中、简中及中英混合文本；按防御组合映射 poe2db 的 63 个底子 / 防御词缀池页面。</div>
+
+      <div class="card">
+        <h3>热键状态</h3>
+        <div id="hk-status"></div>
+        <div class="grid c3" style="margin-top:11px">
+          <div class="field">
+            <label>查物品页</label>
+            <input type="text" id="hk-item" placeholder="Alt+W">
+          </div>
+          <div class="field">
+            <label>直达做装词缀池 #ModifiersCalc</label>
+            <input type="text" id="hk-mods" placeholder="Alt+E">
+          </div>
+          <div class="field">
+            <label>回填为监控规则</label>
+            <input type="text" id="hk-fill" placeholder="Alt+Q">
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="switch"><input type="checkbox" id="hk-enabled"><span>启用热键</span></label>
+          <label class="switch"><input type="checkbox" id="hk-fg"><span>仅在 PoE2 前台生效</span></label>
+          <label class="switch"><input type="checkbox" id="hk-restore"><span>自动还原原剪贴板</span></label>
+          <label class="switch"><input type="checkbox" id="hk-browser"><span>命中后直开浏览器</span></label>
+          <div class="spacer" style="flex:1"></div>
+          <button class="btn" id="hk-apply">应用并重注册</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>手动解析 <span class="hint">把游戏里 Ctrl+C 的文本粘进来即可，无需 Windows 热键</span></h3>
+        <textarea id="hk-text" placeholder="物品类别: 胸甲&#10;稀有度: 稀有&#10;恐惧庇护&#10;高级瓦尔胸甲&#10;--------&#10;护甲: 412&#10;能量护盾: 56&#10;--------&#10;物品等级: 82&#10;--------&#10;+95 最大生命"></textarea>
+        <div class="row end" style="margin-top:9px">
+          <button class="btn" id="hk-parse-item">解析并查物品页</button>
+          <button class="btn primary" id="hk-parse-mods">解析并查词缀池</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>解析结果</h3>
+        <div id="hk-result"><div class="empty"><span class="big">⌨</span>等待解析</div></div>
+      </div>
+    </section>
+
+    <!-- ============================================ 词库 -->
+    <section class="page" id="page-catalog">
+      <div class="page-head">
+        <h2>三语词库与模糊对齐 <span>catalog / stats</span></h2>
+        <p>自动拉取国际服英文、台服繁中、国服简中三端数据，结合 OpenCC 繁简转换与玩家黑话别名，用 rapidfuzz 模糊匹配。带武器/防具子类型护栏，防止「十字弓」错配到「细杖」。</p>
+      </div>
+
+      <div class="card">
+        <h3>词库状态</h3>
+        <div id="cat-status"></div>
+        <div class="row end" style="margin-top:10px">
+          <button class="btn" id="cat-refresh">重新拉取三端词库</button>
+        </div>
+      </div>
+
+      <div class="grid c2">
+        <div class="card">
+          <h3>物品 / 底子搜索</h3>
+          <div class="row">
+            <input type="text" id="cat-item-q" placeholder="十字弓 / Crossbow / mb / hh / 移速 鞋" style="flex:1">
+            <select id="cat-subtype" style="width:130px">
+              <option value="">不限子类型</option>
+            </select>
+            <button class="btn" id="cat-item-go">搜索</button>
+          </div>
+          <div id="cat-item-res" style="margin-top:10px"><div class="empty">输入关键词开始</div></div>
+        </div>
+
+        <div class="card">
+          <h3>词缀搜索</h3>
+          <div class="row">
+            <input type="text" id="cat-stat-q" placeholder="移速 / +85 最大生命 / 三抗 / es" style="flex:1">
+            <select id="cat-stat-kind" style="width:120px">
+              <option value="">全部类型</option>
+              <option value="explicit">明确 explicit</option>
+              <option value="implicit">固定 implicit</option>
+              <option value="pseudo">虚拟 pseudo</option>
+              <option value="rune">符文 rune</option>
+            </select>
+            <button class="btn" id="cat-stat-go">搜索</button>
+          </div>
+          <div id="cat-stat-res" style="margin-top:10px"><div class="empty">输入关键词开始</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ 浮窗 -->
+    <section class="page" id="page-overlay">
+      <div class="page-head">
+        <h2>游戏顶层零焦点悬浮条与提示音 <span>overlay / notifier</span></h2>
+        <p>Win32 <code>WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE</code> 无边框浮窗，绝不抢游戏焦点。始终只显示按最低价排第 1 的那张卡片，用 ◀ 1/N ▶ 切换。</p>
+      </div>
+
+      <div class="grid c2">
+        <div class="card">
+          <h3>浮窗预览 <span class="hint" id="ov-state"></span></h3>
+          <div id="ov-preview"></div>
+          <div class="row" style="margin-top:11px">
+            <button class="btn sm" id="ov-prev">◀ 上一张</button>
+            <button class="btn sm" id="ov-next">下一张 ▶</button>
+            <div style="flex:1"></div>
+            <button class="btn sm" id="ov-show">显示</button>
+            <button class="btn sm" id="ov-hide">隐藏</button>
+            <button class="btn sm ghost" id="ov-restart">重建</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>浮窗设置</h3>
+          <div class="grid c2">
+            <div class="field"><label>X 坐标</label><input type="number" id="ov-x"></div>
+            <div class="field"><label>Y 坐标</label><input type="number" id="ov-y"></div>
+            <div class="field"><label>宽度</label><input type="number" id="ov-w"></div>
+            <div class="field"><label>高度</label><input type="number" id="ov-h"></div>
+            <div class="field"><label>不透明度 <span id="ov-op-val" class="gold-t"></span></label><input type="range" id="ov-op" min="20" max="100"></div>
+            <div class="field"><label>字号</label><input type="number" id="ov-font" min="9" max="22"></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <label class="switch"><input type="checkbox" id="ov-enabled"><span>启用浮窗</span></label>
+            <label class="switch"><input type="checkbox" id="ov-hc"><span>高对比模式</span></label>
+            <label class="switch"><input type="checkbox" id="ov-ct"><span>空闲时鼠标穿透</span></label>
+            <label class="switch"><input type="checkbox" id="ov-top"><span>始终置顶</span></label>
+          </div>
+          <div class="row end" style="margin-top:10px">
+            <button class="btn primary" id="ov-apply">应用</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>穿透提示音 <span class="hint">Python wave 动态合成三音阶金铃，winsound 异步内存播放</span></h3>
+        <div class="grid c3">
+          <div class="field">
+            <label>音效风格</label>
+            <select id="nf-style">
+              <option value="gold_bell">三音阶金铃（推荐）</option>
+              <option value="triad">纯三和弦</option>
+              <option value="soft">轻柔单音</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>音量 <span id="nf-vol-val" class="gold-t"></span></label>
+            <input type="range" id="nf-vol" min="0" max="100">
+          </div>
+          <div class="field">
+            <label>最小提醒间隔（秒）</label>
+            <input type="number" id="nf-throttle" step="0.5">
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="switch"><input type="checkbox" id="nf-sound"><span>启用提示音</span></label>
+          <label class="switch"><input type="checkbox" id="nf-toast"><span>Windows 系统通知</span></label>
+          <div style="flex:1"></div>
+          <button class="btn gold" id="nf-preview">试听</button>
+        </div>
+        <div class="field" style="margin-top:11px">
+          <label>Discord Webhook <span class="muted">（可空）</span></label>
+          <div class="row">
+            <input type="text" id="nf-discord" placeholder="https://discord.com/api/webhooks/..." style="flex:1">
+            <button class="btn sm" id="nf-test-discord">测试</button>
+          </div>
+        </div>
+        <div class="row end" style="margin-top:10px">
+          <button class="btn primary" id="nf-apply">保存通知设置</button>
+        </div>
+        <div id="nf-info" class="small muted" style="margin-top:9px"></div>
+      </div>
+    </section>
+
+    <!-- ============================================ 网络 -->
+    <section class="page" id="page-network">
+      <div class="page-head">
+        <h2>免 TUN 网络适配 <span>network</span></h2>
+        <p>四档热切换，无需 TUN / 虚拟网卡。自动规范 <code>localhost → 127.0.0.1</code> 消除 ::1 卡顿；开启 UU 等加速器时自动探测后台代理端口，互不冲突。</p>
+      </div>
+
+      <div class="card">
+        <h3>代理档位</h3>
+        <div class="pill-group" id="net-modes">
+          <button data-mode="smart">智能兼容</button>
+          <button data-mode="system">跟随系统代理</button>
+          <button data-mode="manual">独立指定端口</button>
+          <button data-mode="ipv4">强制 IPv4 直连</button>
+        </div>
+        <div class="field" style="margin-top:11px">
+          <label>手动代理地址 <span class="muted">（manual 档使用）</span></label>
+          <input type="text" id="net-manual" placeholder="http://127.0.0.1:7897 或 socks5://127.0.0.1:10808">
+        </div>
+        <div class="field" style="margin-top:9px">
+          <label>智能兼容探测端口 <span class="muted">（逗号分隔，默认含 UU 7897 / Clash 7890 / V2Ray 10809）</span></label>
+          <input type="text" id="net-ports">
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="switch"><input type="checkbox" id="net-ipv4"><span>强制 IPv4</span></label>
+          <label class="switch"><input type="checkbox" id="net-localhost"><span>localhost → 127.0.0.1</span></label>
+          <label class="switch"><input type="checkbox" id="net-tls"><span>校验 TLS 证书</span></label>
+          <div style="flex:1"></div>
+          <button class="btn primary" id="net-apply">应用</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>当前解析结果</h3>
+        <div id="net-resolve"></div>
+      </div>
+
+      <div class="card">
+        <h3>一键测速诊断 <span class="hint">官方站点 / 词库 / 行情 / 编年史</span></h3>
+        <div class="row end" style="margin-bottom:10px">
+          <button class="btn gold" id="net-diag">开始诊断</button>
+        </div>
+        <div id="net-diag-res"><div class="empty"><span class="big">⇄</span>点击「开始诊断」</div></div>
+      </div>
+    </section>
+
+    <!-- ============================================ 设置 -->
+    <section class="page" id="page-settings">
+      <div class="page-head">
+        <h2>设置 <span>Settings</span></h2>
+        <p>所有配置保存在程序目录的 <code>data/config.json</code>，绿色版拷走即走，不写注册表。</p>
+      </div>
+
+      <div class="card">
+        <h3>账号与服务器</h3>
+        <div class="grid c2">
+          <div class="field">
+            <label>服务器区域</label>
+            <select id="s-realm"></select>
+          </div>
+          <div class="field">
+            <label>当前赛季 League</label>
+            <input type="text" id="s-league" placeholder="Rise of the Abyssal">
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label><b>POESESSID</b> <span class="muted">（浏览器 F12 → Application → Cookies）</span></label>
+          <div class="row">
+            <input type="password" id="s-sess" placeholder="登录官网后从 Cookie 复制" style="flex:1">
+            <button class="btn sm ghost" id="s-sess-show">显示</button>
+            <button class="btn sm" id="s-sess-check">验证</button>
+          </div>
+          <div class="tip" id="s-sess-state">仅保存在本地 data/config.json，不会上传任何服务器。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>监控行为</h3>
+        <div class="grid c3">
+          <div class="field">
+            <label>快照轮询间隔（秒）</label>
+            <input type="number" id="s-poll" step="1">
+          </div>
+          <div class="field">
+            <label>单轮最多取回条数</label>
+            <input type="number" id="s-maxfetch">
+          </div>
+          <div class="field">
+            <label>去重窗口（小时）</label>
+            <input type="number" id="s-dedupe" step="0.5">
+          </div>
+          <div class="field">
+            <label>超时未看复提醒（分钟，0=关）</label>
+            <input type="number" id="s-renotify" step="1">
+          </div>
+          <div class="field">
+            <label>为浏览器预留配额 <span id="s-reserve-val" class="gold-t"></span></label>
+            <input type="range" id="s-reserve" min="0" max="80" step="5">
+          </div>
+          <div class="field">
+            <label>请求最小间隔（秒）</label>
+            <input type="number" id="s-interval" step="0.05">
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="switch"><input type="checkbox" id="s-live"><span>优先 Live WebSocket 推送</span></label>
+          <label class="switch"><input type="checkbox" id="s-fallback"><span>拥堵时降级轮询兜底</span></label>
+          <label class="switch"><input type="checkbox" id="s-yield"><span>检测到浏览器占用时礼让</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>词库与匹配</h3>
+        <div class="grid c3">
+          <div class="field">
+            <label>界面主语言</label>
+            <select id="s-lang">
+              <option value="zh_cn">简体中文</option>
+              <option value="zh_tw">繁體中文</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>模糊匹配阈值 <span id="s-fuzzy-val" class="gold-t"></span></label>
+            <input type="range" id="s-fuzzy" min="40" max="95" step="1">
+          </div>
+          <div class="field">
+            <label>词库自动刷新（小时，0=关）</label>
+            <input type="number" id="s-refresh">
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="switch"><input type="checkbox" id="s-guard"><span>武器/防具子类型护栏</span></label>
+          <label class="switch"><input type="checkbox" id="s-opencc"><span>OpenCC 繁简转换</span></label>
+          <label class="switch"><input type="checkbox" id="s-slang"><span>玩家黑话别名</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>桌面外壳</h3>
+        <div class="row">
+          <label class="switch"><input type="checkbox" id="s-tray"><span>最小化到托盘</span></label>
+          <label class="switch"><input type="checkbox" id="s-trim"><span>托盘后回收内存 (SetProcessWorkingSetSize)</span></label>
+          <label class="switch"><input type="checkbox" id="s-single"><span>单实例互斥</span></label>
+        </div>
+        <div id="s-paths" class="small muted" style="margin-top:11px"></div>
+      </div>
+
+      <div class="row end">
+        <button class="btn primary" id="s-save">保存全部设置</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="statusbar">
+    <span id="sb-conn">● 连接中…</span>
+    <span id="sb-proxy">—</span>
+    <span id="sb-rules">—</span>
+    <span id="sb-catalog">—</span>
+    <div style="flex:1"></div>
+    <span id="sb-time">—</span>
+  </div>
+</div>
+
+<div class="toast-host" id="toast-host"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

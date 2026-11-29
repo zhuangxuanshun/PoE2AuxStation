@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poe2aux"
+version = "1.0.0"
+description = "PoE2 国际服全能辅助台 — 市集物价监控 / 金币倒货 / 热键查询 / 零焦点悬浮条"
+requires-python = ">=3.12"
+authors = [{ name = "PoE2 Aux Station" }]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "pydantic>=2.9",
+    "sse-starlette>=2.1",
+    "httpx>=0.27",
+    "httpx-ws>=0.6",
+    "websockets>=13.0",
+    "socksio>=1.0.0",
+    "python-socks[asyncio]>=2.5",
+    "pypac>=0.16",
+    "rapidfuzz>=3.10",
+    "OpenCC>=1.1.7",
+    "pywebview>=5.3",
+    "pystray>=0.19",
+    "pillow>=10.4",
+    "pywin32>=306 ; sys_platform == 'win32'",
+]
+
+[project.scripts]
+poe2aux = "poe2aux.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"poe2aux.server" = ["static/*"]
+"poe2aux.catalog" = ["seed/*.json"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"

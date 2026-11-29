@@ -1,0 +1,70 @@
+name: Build Windows exe
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    # PyInstaller 不支持交叉编译，必须在 Windows runner 上打包
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build exe
+        shell: pwsh
+        run: |
+          python scripts\build_exe.py --clean --no-upx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Self check (frozen app)
+        shell: pwsh
+        # 冻结后的 exe 必须能跑起来，否则发出去就是坏的。
+        # console=False 打包没有控制台，报告写在 data\logs\selfcheck.txt。
+        run: |
+          $ErrorActionPreference = "Continue"
+          & "dist\PoE2AuxStation\PoE2AuxStation.exe" --check
+          $code = $LASTEXITCODE
+          $report = "dist\PoE2AuxStation\data\logs\selfcheck.txt"
+          if (Test-Path $report) {
+            Write-Host "---- selfcheck report ----"
+            Get-Content $report
+            Write-Host "-------------------------"
+          } else {
+            Write-Host "[warn] 没有找到自检报告：$report"
+          }
+          if ($code -ne 0) { exit $code }
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PoE2AuxStation-windows
+          path: dist/PoE2AuxStation/
+          retention-days: 30
+
+      - name: Upload exe (single file)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PoE2AuxStation-windows-onefile
+          path: dist/PoE2AuxStation.exe
+          retention-days: 30
+          if-no-files-found: ignore

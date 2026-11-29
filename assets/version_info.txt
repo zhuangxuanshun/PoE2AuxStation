@@ -1,0 +1,33 @@
+# UTF-8
+#
+# Windows 资源版本信息（.exe 属性对话框 / 任务栏 / 崩溃报告）
+# PyInstaller 通过 version= 参数读取本文件。
+
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 0, 0, 0),
+    prodvers=(1, 0, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          '080404b0',
+          [StringStruct('CompanyName', 'PoE2 Aux Station'),
+           StringStruct('FileDescription', 'PoE2 国际服全能辅助台'),
+           StringStruct('FileVersion', '1.0.0.0'),
+           StringStruct('InternalName', 'PoE2AuxStation'),
+           StringStruct('LegalCopyright', 'Community tool. Not affiliated with Grinding Gear Games.'),
+           StringStruct('OriginalFilename', 'PoE2AuxStation.exe'),
+           StringStruct('ProductName', 'PoE2 国际服全能辅助台'),
+           StringStruct('ProductVersion', '1.0.0.0')])
+      ]),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)

@@ -1,0 +1,860 @@
+{
+ "result": [
+  {
+   "id": "weapon",
+   "label": "Weapons",
+   "label_zh": "武器",
+   "entries": [
+    {
+     "type": "Crossbow",
+     "text": "Crossbow",
+     "name_en": "Crossbow",
+     "name_tw": "十字弓",
+     "name_cn": "十字弓",
+     "category_en": "Crossbow",
+     "category_zh": "十字弓"
+    },
+    {
+     "type": "Bombard Crossbow",
+     "text": "Bombard Crossbow",
+     "name_en": "Bombard Crossbow",
+     "name_tw": "砲擊十字弓",
+     "name_cn": "炮击十字弓",
+     "category_en": "Crossbow",
+     "category_zh": "十字弓"
+    },
+    {
+     "type": "Dualstring Bow",
+     "text": "Dualstring Bow",
+     "name_en": "Dualstring Bow",
+     "name_tw": "雙弦弓",
+     "name_cn": "双弦弓",
+     "category_en": "Bow",
+     "category_zh": "弓"
+    },
+    {
+     "type": "Shortbow",
+     "text": "Shortbow",
+     "name_en": "Shortbow",
+     "name_tw": "短弓",
+     "name_cn": "短弓",
+     "category_en": "Bow",
+     "category_zh": "弓"
+    },
+    {
+     "type": "Recurve Bow",
+     "text": "Recurve Bow",
+     "name_en": "Recurve Bow",
+     "name_tw": "反曲弓",
+     "name_cn": "反曲弓",
+     "category_en": "Bow",
+     "category_zh": "弓"
+    },
+    {
+     "type": "Sceptre",
+     "text": "Sceptre",
+     "name_en": "Sceptre",
+     "name_tw": "細杖",
+     "name_cn": "细杖",
+     "category_en": "Sceptre",
+     "category_zh": "细杖"
+    },
+    {
+     "type": "Rattling Sceptre",
+     "text": "Rattling Sceptre",
+     "name_en": "Rattling Sceptre",
+     "name_tw": "搖響細杖",
+     "name_cn": "摇响细杖",
+     "category_en": "Sceptre",
+     "category_zh": "细杖"
+    },
+    {
+     "type": "Wand",
+     "text": "Wand",
+     "name_en": "Wand",
+     "name_tw": "法杖",
+     "name_cn": "法杖",
+     "category_en": "Wand",
+     "category_zh": "法杖"
+    },
+    {
+     "type": "Attuned Wand",
+     "text": "Attuned Wand",
+     "name_en": "Attuned Wand",
+     "name_tw": "調諧法杖",
+     "name_cn": "调谐法杖",
+     "category_en": "Wand",
+     "category_zh": "法杖"
+    },
+    {
+     "type": "Siphoning Wand",
+     "text": "Siphoning Wand",
+     "name_en": "Siphoning Wand",
+     "name_tw": "虹吸法杖",
+     "name_cn": "虹吸法杖",
+     "category_en": "Wand",
+     "category_zh": "法杖"
+    },
+    {
+     "type": "Quarterstaff",
+     "text": "Quarterstaff",
+     "name_en": "Quarterstaff",
+     "name_tw": "長杖",
+     "name_cn": "长杖",
+     "category_en": "Quarterstaff",
+     "category_zh": "长杖"
+    },
+    {
+     "type": "Gothic Quarterstaff",
+     "text": "Gothic Quarterstaff",
+     "name_en": "Gothic Quarterstaff",
+     "name_tw": "哥德長杖",
+     "name_cn": "哥德长杖",
+     "category_en": "Quarterstaff",
+     "category_zh": "长杖"
+    },
+    {
+     "type": "Staff",
+     "text": "Staff",
+     "name_en": "Staff",
+     "name_tw": "長杖",
+     "name_cn": "法杖",
+     "category_en": "Staff",
+     "category_zh": "法杖"
+    },
+    {
+     "type": "Spear",
+     "text": "Spear",
+     "name_en": "Spear",
+     "name_tw": "長矛",
+     "name_cn": "长矛",
+     "category_en": "Spear",
+     "category_zh": "长矛"
+    },
+    {
+     "type": "Flail",
+     "text": "Flail",
+     "name_en": "Flail",
+     "name_tw": "連枷",
+     "name_cn": "连枷",
+     "category_en": "Flail",
+     "category_zh": "连枷"
+    },
+    {
+     "type": "Mace",
+     "text": "Mace",
+     "name_en": "Mace",
+     "name_tw": "錘",
+     "name_cn": "锤",
+     "category_en": "One Hand Mace",
+     "category_zh": "单手锤"
+    },
+    {
+     "type": "Greatsword",
+     "text": "Greatsword",
+     "name_en": "Greatsword",
+     "name_tw": "巨劍",
+     "name_cn": "巨剑",
+     "category_en": "Two Hand Sword",
+     "category_zh": "双手剑"
+    },
+    {
+     "type": "Sword",
+     "text": "Sword",
+     "name_en": "Sword",
+     "name_tw": "劍",
+     "name_cn": "剑",
+     "category_en": "One Hand Sword",
+     "category_zh": "单手剑"
+    },
+    {
+     "type": "Axe",
+     "text": "Axe",
+     "name_en": "Axe",
+     "name_tw": "斧",
+     "name_cn": "斧",
+     "category_en": "One Hand Axe",
+     "category_zh": "单手斧"
+    },
+    {
+     "type": "Dagger",
+     "text": "Dagger",
+     "name_en": "Dagger",
+     "name_tw": "匕首",
+     "name_cn": "匕首",
+     "category_en": "Dagger",
+     "category_zh": "匕首"
+    },
+    {
+     "type": "Claw",
+     "text": "Claw",
+     "name_en": "Claw",
+     "name_tw": "爪",
+     "name_cn": "爪",
+     "category_en": "Claw",
+     "category_zh": "爪"
+    }
+   ]
+  },
+  {
+   "id": "armour",
+   "label": "Armour",
+   "label_zh": "防具",
+   "entries": [
+    {
+     "type": "Helmet",
+     "text": "Helmet",
+     "name_en": "Helmet",
+     "name_tw": "頭盔",
+     "name_cn": "头盔",
+     "category_en": "Helmet",
+     "category_zh": "头盔"
+    },
+    {
+     "type": "Iron Helmet",
+     "text": "Iron Helmet",
+     "name_en": "Iron Helmet",
+     "name_tw": "鐵頭盔",
+     "name_cn": "铁头盔",
+     "category_en": "Helmet",
+     "category_zh": "头盔"
+    },
+    {
+     "type": "Feathered Tiara",
+     "text": "Feathered Tiara",
+     "name_en": "Feathered Tiara",
+     "name_tw": "羽飾頭冠",
+     "name_cn": "羽饰头冠",
+     "category_en": "Helmet",
+     "category_zh": "头盔"
+    },
+    {
+     "type": "Body Armour",
+     "text": "Body Armour",
+     "name_en": "Body Armour",
+     "name_tw": "身體護甲",
+     "name_cn": "胸甲",
+     "category_en": "Body Armour",
+     "category_zh": "胸甲"
+    },
+    {
+     "type": "Plate Vest",
+     "text": "Plate Vest",
+     "name_en": "Plate Vest",
+     "name_tw": "板甲衣",
+     "name_cn": "板甲衣",
+     "category_en": "Body Armour",
+     "category_zh": "胸甲"
+    },
+    {
+     "type": "Silk Robe",
+     "text": "Silk Robe",
+     "name_en": "Silk Robe",
+     "name_tw": "絲質長袍",
+     "name_cn": "丝质长袍",
+     "category_en": "Body Armour",
+     "category_zh": "胸甲"
+    },
+    {
+     "type": "Gloves",
+     "text": "Gloves",
+     "name_en": "Gloves",
+     "name_tw": "手套",
+     "name_cn": "手套",
+     "category_en": "Gloves",
+     "category_zh": "手套"
+    },
+    {
+     "type": "Iron Gauntlets",
+     "text": "Iron Gauntlets",
+     "name_en": "Iron Gauntlets",
+     "name_tw": "鐵護手",
+     "name_cn": "铁护手",
+     "category_en": "Gloves",
+     "category_zh": "手套"
+    },
+    {
+     "type": "Boots",
+     "text": "Boots",
+     "name_en": "Boots",
+     "name_tw": "鞋子",
+     "name_cn": "鞋子",
+     "category_en": "Boots",
+     "category_zh": "鞋子"
+    },
+    {
+     "type": "Iron Greaves",
+     "text": "Iron Greaves",
+     "name_en": "Iron Greaves",
+     "name_tw": "鐵脛甲",
+     "name_cn": "铁胫甲",
+     "category_en": "Boots",
+     "category_zh": "鞋子"
+    },
+    {
+     "type": "Goathide Boots",
+     "text": "Goathide Boots",
+     "name_en": "Goathide Boots",
+     "name_tw": "山羊皮靴",
+     "name_cn": "山羊皮靴",
+     "category_en": "Boots",
+     "category_zh": "鞋子"
+    }
+   ]
+  },
+  {
+   "id": "offhand",
+   "label": "Off-hand",
+   "label_zh": "副手",
+   "entries": [
+    {
+     "type": "Quiver",
+     "text": "Quiver",
+     "name_en": "Quiver",
+     "name_tw": "箭袋",
+     "name_cn": "箭袋",
+     "category_en": "Quiver",
+     "category_zh": "箭袋"
+    },
+    {
+     "type": "Broadhead Arrow Quiver",
+     "text": "Broadhead Arrow Quiver",
+     "name_en": "Broadhead Arrow Quiver",
+     "name_tw": "寬頭箭袋",
+     "name_cn": "宽头箭袋",
+     "category_en": "Quiver",
+     "category_zh": "箭袋"
+    },
+    {
+     "type": "Focus",
+     "text": "Focus",
+     "name_en": "Focus",
+     "name_tw": "法器",
+     "name_cn": "法器",
+     "category_en": "Focus",
+     "category_zh": "法器"
+    },
+    {
+     "type": "Crystal Focus",
+     "text": "Crystal Focus",
+     "name_en": "Crystal Focus",
+     "name_tw": "水晶法器",
+     "name_cn": "水晶法器",
+     "category_en": "Focus",
+     "category_zh": "法器"
+    },
+    {
+     "type": "Buckler",
+     "text": "Buckler",
+     "name_en": "Buckler",
+     "name_tw": "小圓盾",
+     "name_cn": "小圆盾",
+     "category_en": "Buckler",
+     "category_zh": "小圆盾"
+    },
+    {
+     "type": "Tower Shield",
+     "text": "Tower Shield",
+     "name_en": "Tower Shield",
+     "name_tw": "塔盾",
+     "name_cn": "塔盾",
+     "category_en": "Shield",
+     "category_zh": "盾"
+    },
+    {
+     "type": "Targe",
+     "text": "Targe",
+     "name_en": "Targe",
+     "name_tw": "圓盾",
+     "name_cn": "圆盾",
+     "category_en": "Shield",
+     "category_zh": "盾"
+    }
+   ]
+  },
+  {
+   "id": "accessory",
+   "label": "Accessories",
+   "label_zh": "飾品",
+   "entries": [
+    {
+     "type": "Ring",
+     "text": "Ring",
+     "name_en": "Ring",
+     "name_tw": "戒指",
+     "name_cn": "戒指",
+     "category_en": "Ring",
+     "category_zh": "戒指"
+    },
+    {
+     "type": "Sapphire Ring",
+     "text": "Sapphire Ring",
+     "name_en": "Sapphire Ring",
+     "name_tw": "藍寶石戒指",
+     "name_cn": "蓝宝石戒指",
+     "category_en": "Ring",
+     "category_zh": "戒指"
+    },
+    {
+     "type": "Ruby Ring",
+     "text": "Ruby Ring",
+     "name_en": "Ruby Ring",
+     "name_tw": "紅寶石戒指",
+     "name_cn": "红宝石戒指",
+     "category_en": "Ring",
+     "category_zh": "戒指"
+    },
+    {
+     "type": "Topaz Ring",
+     "text": "Topaz Ring",
+     "name_en": "Topaz Ring",
+     "name_tw": "黃寶石戒指",
+     "name_cn": "黄宝石戒指",
+     "category_en": "Ring",
+     "category_zh": "戒指"
+    },
+    {
+     "type": "Gold Ring",
+     "text": "Gold Ring",
+     "name_en": "Gold Ring",
+     "name_tw": "黃金戒指",
+     "name_cn": "黄金戒指",
+     "category_en": "Ring",
+     "category_zh": "戒指"
+    },
+    {
+     "type": "Amulet",
+     "text": "Amulet",
+     "name_en": "Amulet",
+     "name_tw": "項鍊",
+     "name_cn": "项链",
+     "category_en": "Amulet",
+     "category_zh": "项链"
+    },
+    {
+     "type": "Stellar Amulet",
+     "text": "Stellar Amulet",
+     "name_en": "Stellar Amulet",
+     "name_tw": "星辰項鍊",
+     "name_cn": "星辰项链",
+     "category_en": "Amulet",
+     "category_zh": "项链"
+    },
+    {
+     "type": "Gold Amulet",
+     "text": "Gold Amulet",
+     "name_en": "Gold Amulet",
+     "name_tw": "黃金項鍊",
+     "name_cn": "黄金项链",
+     "category_en": "Amulet",
+     "category_zh": "项链"
+    },
+    {
+     "type": "Belt",
+     "text": "Belt",
+     "name_en": "Belt",
+     "name_tw": "腰帶",
+     "name_cn": "腰带",
+     "category_en": "Belt",
+     "category_zh": "腰带"
+    },
+    {
+     "type": "Heavy Belt",
+     "text": "Heavy Belt",
+     "name_en": "Heavy Belt",
+     "name_tw": "重型腰帶",
+     "name_cn": "重型腰带",
+     "category_en": "Belt",
+     "category_zh": "腰带"
+    },
+    {
+     "type": "Utility Belt",
+     "text": "Utility Belt",
+     "name_en": "Utility Belt",
+     "name_tw": "工具腰帶",
+     "name_cn": "工具腰带",
+     "category_en": "Belt",
+     "category_zh": "腰带"
+    }
+   ]
+  },
+  {
+   "id": "misc",
+   "label": "Miscellaneous",
+   "label_zh": "其他",
+   "entries": [
+    {
+     "type": "Waystone",
+     "text": "Waystone",
+     "name_en": "Waystone",
+     "name_tw": "輿圖",
+     "name_cn": "舆图",
+     "category_en": "Waystone",
+     "category_zh": "舆图"
+    },
+    {
+     "type": "Timeless Jewel",
+     "text": "Timeless Jewel",
+     "name_en": "Timeless Jewel",
+     "name_tw": "永恆珠寶",
+     "name_cn": "永恒珠宝",
+     "category_en": "Jewel",
+     "category_zh": "珠宝"
+    },
+    {
+     "type": "Emerald",
+     "text": "Emerald",
+     "name_en": "Emerald",
+     "name_tw": "翠綠珠寶",
+     "name_cn": "翠绿珠宝",
+     "category_en": "Jewel",
+     "category_zh": "珠宝"
+    },
+    {
+     "type": "Ruby",
+     "text": "Ruby",
+     "name_en": "Ruby",
+     "name_tw": "赤紅珠寶",
+     "name_cn": "赤红珠宝",
+     "category_en": "Jewel",
+     "category_zh": "珠宝"
+    },
+    {
+     "type": "Sapphire",
+     "text": "Sapphire",
+     "name_en": "Sapphire",
+     "name_tw": "藍寶珠寶",
+     "name_cn": "蓝宝珠宝",
+     "category_en": "Jewel",
+     "category_zh": "珠宝"
+    },
+    {
+     "type": "Life Flask",
+     "text": "Life Flask",
+     "name_en": "Life Flask",
+     "name_tw": "生命藥劑",
+     "name_cn": "生命药剂",
+     "category_en": "Flask",
+     "category_zh": "药剂"
+    },
+    {
+     "type": "Mana Flask",
+     "text": "Mana Flask",
+     "name_en": "Mana Flask",
+     "name_tw": "魔力藥劑",
+     "name_cn": "魔力药剂",
+     "category_en": "Flask",
+     "category_zh": "药剂"
+    },
+    {
+     "type": "Charm",
+     "text": "Charm",
+     "name_en": "Charm",
+     "name_tw": "護符",
+     "name_cn": "护符",
+     "category_en": "Charm",
+     "category_zh": "护符"
+    }
+   ]
+  },
+  {
+   "id": "currency",
+   "label": "Currency",
+   "label_zh": "通貨",
+   "entries": [
+    {
+     "type": "Divine Orb",
+     "text": "Divine Orb",
+     "name_en": "Divine Orb",
+     "name_tw": "神聖寶珠",
+     "name_cn": "神圣石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Chaos Orb",
+     "text": "Chaos Orb",
+     "name_en": "Chaos Orb",
+     "name_tw": "混沌寶珠",
+     "name_cn": "混乱石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Exalted Orb",
+     "text": "Exalted Orb",
+     "name_en": "Exalted Orb",
+     "name_tw": "崇高寶珠",
+     "name_cn": "崇高石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Mirror of Kalandra",
+     "text": "Mirror of Kalandra",
+     "name_en": "Mirror of Kalandra",
+     "name_tw": "卡蘭德的鏡子",
+     "name_cn": "卡兰德的镜子",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Orb of Annulment",
+     "text": "Orb of Annulment",
+     "name_en": "Orb of Annulment",
+     "name_tw": "消除寶珠",
+     "name_cn": "消除石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Vaal Orb",
+     "text": "Vaal Orb",
+     "name_en": "Vaal Orb",
+     "name_tw": "瓦爾寶珠",
+     "name_cn": "瓦尔宝珠",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Orb of Alchemy",
+     "text": "Orb of Alchemy",
+     "name_en": "Orb of Alchemy",
+     "name_tw": "鍊金寶珠",
+     "name_cn": "点金石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Orb of Transmutation",
+     "text": "Orb of Transmutation",
+     "name_en": "Orb of Transmutation",
+     "name_tw": "蛻變寶珠",
+     "name_cn": "蜕变石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Orb of Augmentation",
+     "text": "Orb of Augmentation",
+     "name_en": "Orb of Augmentation",
+     "name_tw": "增幅寶珠",
+     "name_cn": "增幅石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Regal Orb",
+     "text": "Regal Orb",
+     "name_en": "Regal Orb",
+     "name_tw": "富豪寶珠",
+     "name_cn": "富豪石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Chance Shard",
+     "text": "Chance Shard",
+     "name_en": "Chance Shard",
+     "name_tw": "機會碎片",
+     "name_cn": "机会碎片",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Gold",
+     "text": "Gold",
+     "name_en": "Gold",
+     "name_tw": "金幣",
+     "name_cn": "金币",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Artificer's Orb",
+     "text": "Artificer's Orb",
+     "name_en": "Artificer's Orb",
+     "name_tw": "工匠寶珠",
+     "name_cn": "工匠石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Greater Jeweller's Orb",
+     "text": "Greater Jeweller's Orb",
+     "name_en": "Greater Jeweller's Orb",
+     "name_tw": "高級珠寶匠寶珠",
+     "name_cn": "高级珠宝匠石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Perfect Jeweller's Orb",
+     "text": "Perfect Jeweller's Orb",
+     "name_en": "Perfect Jeweller's Orb",
+     "name_tw": "完美珠寶匠寶珠",
+     "name_cn": "完美珠宝匠石",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    },
+    {
+     "type": "Exotic Coinage",
+     "text": "Exotic Coinage",
+     "name_en": "Exotic Coinage",
+     "name_tw": "異國錢幣",
+     "name_cn": "异国钱币",
+     "category_en": "Currency",
+     "category_zh": "通货"
+    }
+   ]
+  },
+  {
+   "id": "unique",
+   "label": "Unique",
+   "label_zh": "獨特",
+   "entries": [
+    {
+     "type": "Belt",
+     "name": "Headhunter",
+     "text": "Headhunter Belt",
+     "name_en": "Headhunter",
+     "name_tw": "獵首",
+     "name_cn": "猎首",
+     "category_en": "Belt",
+     "category_zh": "腰带",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    },
+    {
+     "type": "Belt",
+     "name": "Mageblood",
+     "text": "Mageblood Belt",
+     "name_en": "Mageblood",
+     "name_tw": "魔血",
+     "name_cn": "法师之血",
+     "category_en": "Belt",
+     "category_zh": "腰带",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    },
+    {
+     "type": "Ring",
+     "name": "Original Sin",
+     "text": "Original Sin Ring",
+     "name_en": "Original Sin",
+     "name_tw": "原罪",
+     "name_cn": "原罪",
+     "category_en": "Ring",
+     "category_zh": "戒指",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    },
+    {
+     "type": "Body Armour",
+     "name": "The Adorned",
+     "text": "The Adorned Body Armour",
+     "name_en": "The Adorned",
+     "name_tw": "華麗之裝",
+     "name_cn": "华丽之装",
+     "category_en": "Body Armour",
+     "category_zh": "胸甲",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    },
+    {
+     "type": "Belt",
+     "name": "Ingenuity",
+     "text": "Ingenuity Belt",
+     "name_en": "Ingenuity",
+     "name_tw": "巧思",
+     "name_cn": "巧思",
+     "category_en": "Belt",
+     "category_zh": "腰带",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    },
+    {
+     "type": "Amulet",
+     "name": "Astramentis",
+     "text": "Astramentis Amulet",
+     "name_en": "Astramentis",
+     "name_tw": "星辰之鍊",
+     "name_cn": "星辰之链",
+     "category_en": "Amulet",
+     "category_zh": "项链",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    },
+    {
+     "type": "Ring",
+     "name": "Ventor's Gamble",
+     "text": "Ventor's Gamble Ring",
+     "name_en": "Ventor's Gamble",
+     "name_tw": "凡特的賭局",
+     "name_cn": "凡特的赌局",
+     "category_en": "Ring",
+     "category_zh": "戒指",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    },
+    {
+     "type": "Quiver",
+     "name": "Widowhail",
+     "text": "Widowhail Quiver",
+     "name_en": "Widowhail",
+     "name_tw": "寡婦之悼",
+     "name_cn": "寡妇之悼",
+     "category_en": "Quiver",
+     "category_zh": "箭袋",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    },
+    {
+     "type": "Quarterstaff",
+     "name": "Pillar of the Caged God",
+     "text": "Pillar of the Caged God Quarterstaff",
+     "name_en": "Pillar of the Caged God",
+     "name_tw": "囚神之柱",
+     "name_cn": "囚神之柱",
+     "category_en": "Quarterstaff",
+     "category_zh": "长杖",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    },
+    {
+     "type": "Body Armour",
+     "name": "Morior Invictus",
+     "text": "Morior Invictus Body Armour",
+     "name_en": "Morior Invictus",
+     "name_tw": "不敗之死",
+     "name_cn": "不败之死",
+     "category_en": "Body Armour",
+     "category_zh": "胸甲",
+     "unique": true,
+     "flags": {
+      "unique": true
+     }
+    }
+   ]
+  }
+ ],
+ "_seed": true
+}
