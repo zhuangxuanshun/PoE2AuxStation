@@ -57,6 +57,12 @@ def setup_logging(level: int | str = logging.INFO) -> None:
         console = logging.StreamHandler(stream)
         console.setFormatter(fmt)
         console.addFilter(redactor)
+        # 控制台编码可能是 cp1252/GBK，中文日志会抛 UnicodeEncodeError
+        # 让整条日志记录直接失败。降级为 replace 丢字符而不是崩。
+        try:
+            console.stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
+        except Exception:
+            pass
         root.addHandler(console)
 
     try:

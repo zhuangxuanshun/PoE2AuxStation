@@ -21,6 +21,24 @@ def _supports_color() -> bool:
     return sys.stdout.isatty() and not sys.platform.startswith("win")
 
 
+def _safe_print(text: str = "") -> None:
+    """print 的安全版：编码不支持时降级，绝不因为打印中文崩掉。
+
+    Windows 控制台（尤其打包成 console=False 后接到管道时）可能用
+    cp1252/GBK，直接 print 中文会抛 UnicodeEncodeError。
+    """
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        enc = getattr(sys.stdout, "encoding", None) or "ascii"
+        try:
+            print(text.encode(enc, errors="replace").decode(enc, errors="replace"))
+        except Exception:
+            print(text.encode("ascii", errors="replace").decode("ascii"))
+    except Exception:
+        pass
+
+
 def _mark(ok: bool | None) -> str:
     if not _supports_color():
         return {True: "[ OK ]", False: "[FAIL]", None: "[WARN]"}[ok]
@@ -39,7 +57,7 @@ class Checker:
 
     def report(self, name: str, ok: bool | None, detail: str = "") -> None:
         line = f"  {_mark(ok)} {name}" + (f" — {detail}" if detail else "")
-        print(line)
+        _safe_print(line)
         self.lines.append(line)
         if ok is False:
             self.failures += 1
@@ -47,7 +65,7 @@ class Checker:
             self.warnings += 1
 
     def section(self, title: str) -> None:
-        print(f"\n{title}")
+        _safe_print(f"\n{title}")
         self.lines.append(f"\n{title}")
 
 
@@ -72,9 +90,9 @@ def _write_report(lines: list[str], ok: bool) -> str:
 def run_selfcheck() -> int:
     c = Checker()
     header = "=" * 66
-    print(header)
-    print("PoE2 国际服全能辅助台 · 自检")
-    print(header)
+    _safe_print(header)
+    _safe_print("PoE2 国际服全能辅助台 · 自检")
+    _safe_print(header)
     c.lines.extend([header, "PoE2 国际服全能辅助台 · 自检", header])
 
     c.section("运行环境")
@@ -399,14 +417,14 @@ def _finish(c: Checker) -> int:
         summary = f"自检通过，{c.warnings} 项提示（多为非 Windows 平台的预期降级）。"
     else:
         summary = f"自检发现 {c.failures} 项失败、{c.warnings} 项提示。请先解决标记 [FAIL] 的项。"
-    print("\n" + header)
-    print(summary)
-    print(header)
+    _safe_print("\n" + header)
+    _safe_print(summary)
+    _safe_print(header)
 
     c.lines.extend(["", header, summary, header])
     path = _write_report(c.lines, c.failures == 0)
     if path:
-        print(f"自检报告已写入：{path}")
+        _safe_print(f"自检报告已写入：{path}")
 
     return 1 if c.failures else 0
 

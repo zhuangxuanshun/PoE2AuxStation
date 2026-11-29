@@ -14,6 +14,25 @@ import argparse
 import sys
 
 
+def _force_utf8_stdio() -> None:
+    """把 stdout/stderr 切到 UTF-8。
+
+    Windows 控制台默认 cp1252（英文系统）或 GBK（中文系统），
+    直接 print 中文会抛 UnicodeEncodeError：
+        UnicodeEncodeError: 'charmap' codec can't encode characters
+    打包成 console=False 的 exe 后没有控制台，stdout 可能是个
+    编码未知的管道，更容易炸。这里统一强制 UTF-8 + errors=replace，
+    保证任何平台都不会因为打印中文而崩。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if stream is None:
+            continue
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
+        except Exception:
+            pass
+
+
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="poe2aux",
@@ -30,6 +49,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _force_utf8_stdio()
     args = _parse_args(argv)
 
     if args.version:
