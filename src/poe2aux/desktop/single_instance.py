@@ -192,14 +192,42 @@ def memory_usage_mb() -> float | None:
                 ("PeakPagefileUsage", ctypes.c_size_t),
             ]
 
-        psapi = ctypes.WinDLL("psapi", use_last_error=True)
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        # 不设 restype 时 ctypes 默认按 c_int 返回，64 位下会把句柄截断，
+        # GetProcessMemoryInfo 拿到错误句柄就返回 False —— 表现为「内存统计不可用」。
+        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+
         counters = PROCESS_MEMORY_COUNTERS()
         counters.cb = ctypes.sizeof(counters)
-        if psapi.GetProcessMemoryInfo(
-            kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb
+
+        # Windows 7+ kernel32 直接导出了 K32GetProcessMemoryInfo，
+        # 比 psapi 更稳（psapi 在部分精简系统上缺失）。
+        for dll_name, func_name in (
+            ("kernel32", "K32GetProcessMemoryInfo"),
+            ("psapi", "GetProcessMemoryInfo"),
         ):
-            return counters.WorkingSetSize / (1024 * 1024)
+            try:
+                dll = ctypes.WinDLL(dll_name, use_last_error=True)
+                func = getattr(dll, func_name)
+            except (OSError, AttributeError):
+                continue
+            func.restype = wintypes.BOOL
+            func.argtypes = [
+                wintypes.HANDLE,
+                ctypes.POINTER(PROCESS_MEMORY_COUNTERS),
+                wintypes.DWORD,
+            ]
+            if func(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+                return counters.WorkingSetSize / (1024 * 1024)
+    except Exception:
+        pass
+
+    # 最后兜底：读 /proc 不适用于 Windows，用 ctypes 走 NtQuerySystemInformation
+    # 太重，这里退化成 psutil（若装了）或者干脆返回 None。
+    try:
+        import psutil  # type: ignore
+
+        return psutil.Process().memory_info().rss / (1024 * 1024)
     except Exception:
         pass
     return None
