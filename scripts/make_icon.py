@@ -14,6 +14,13 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+# Windows 控制台默认 GBK/cp1252，print 中文会抛 UnicodeEncodeError
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
+    except Exception:
+        pass
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "assets"
 OUT_ICO = OUT_DIR / "icon.ico"

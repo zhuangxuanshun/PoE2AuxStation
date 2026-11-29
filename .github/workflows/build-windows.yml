@@ -32,12 +32,19 @@ jobs:
 
       - name: Build exe
         shell: pwsh
+        env:
+          # Windows 控制台默认 GBK，中文日志会抛 UnicodeEncodeError
+          PYTHONUTF8: "1"
+          PYTHONIOENCODING: "utf-8"
         run: |
           python scripts\build_exe.py --clean --no-upx
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Self check (frozen app)
         shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+          PYTHONIOENCODING: "utf-8"
         # 冻结后的 exe 必须能跑起来，否则发出去就是坏的。
         # console=False 打包没有控制台，报告写在 data\logs\selfcheck.txt。
         run: |
@@ -47,7 +54,7 @@ jobs:
           $report = "dist\PoE2AuxStation\data\logs\selfcheck.txt"
           if (Test-Path $report) {
             Write-Host "---- selfcheck report ----"
-            Get-Content $report
+            Get-Content $report -Encoding UTF8
             Write-Host "-------------------------"
           } else {
             Write-Host "[warn] 没有找到自检报告：$report"

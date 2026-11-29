@@ -29,6 +29,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Windows 控制台默认是 GBK/cp1252，直接 print 中文会抛
+# UnicodeEncodeError。强制切到 UTF-8，否则脚本在 Windows 上第一步就崩。
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
+    except Exception:
+        pass
+
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "poe2aux.spec"
 ICON = ROOT / "assets" / "icon.ico"

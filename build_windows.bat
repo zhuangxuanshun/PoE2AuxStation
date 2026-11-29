@@ -6,6 +6,11 @@ REM ===================================================================
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
+REM Windows 控制台默认 GBK，中文输出会乱码/报错，强制 UTF-8
+chcp 65001 >nul
+set PYTHONUTF8=1
+set PYTHONIOENCODING=utf-8
+
 echo ==========================================
 echo   PoE2 国际服全能辅助台 - Windows 打包
 echo ==========================================
